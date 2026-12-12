@@ -19,6 +19,6 @@ async def ping(ctx):
 
 @bot.command()
 async def hello(ctx):
-    await ctx.send(f"اهلا يا {ctx.author.mention} ❤️")
+    await ctx.send(f"اشطا يا {ctx.author.mention} ")
 
 bot.run(os.getenv("TOKEN")) 
