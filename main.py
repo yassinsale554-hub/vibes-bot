@@ -15,7 +15,7 @@ async def on_ready():
 
 @bot.command()
 async def ping(ctx):
-    await ctx.send("بونج! VIBES شغال 🔥")
+    await ctx.send(" تحت امرك يافندم🫡")
 
 @bot.command()
 async def hello(ctx):
