@@ -1,0 +1,29 @@
+import discord
+from discord.ext import commands
+import os, io, random
+from PIL import Image, ImageDraw, ImageFont
+import aiohttp
+
+TOKEN = os.getenv("TOKEN")
+WELCOME_ID = 1580293992224915472
+RULES_ID = 1580293992224915475
+
+intents = discord.Intents.all()
+bot = commands.Bot(command_prefix="!", intents=intents)
+
+levels = {}
+
+def get_font(size, bold=False):
+    try:
+        return ImageFont.truetype("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf", size)
+    except:
+        return ImageFont.load_default()
+
+async def get_avatar(member):
+    async with aiohttp.ClientSession() as s:
+        async with s.get(str(member.display_avatar.url)) as r:
+            data = await r.read()
+    return Image.open(io.BytesIO(data)).convert("RGBA")
+
+async def send_welcome(member):
+    ch =
