@@ -1,3 +1,4 @@
+
 import discord
 from discord.ext import commands
 import os, io, random
@@ -11,7 +12,7 @@ RULES_ID = 1580293992224915475
 LEVEL_ID = 1580293992224915470
 
 intents = discord.Intents.all()
-bot = commands.Bot(command_prefix="!", intents=intents)
+bot = commands.Bot(command_prefix="!", intents=intents, help_command=None, case_insensitive=True)
 
 levels = {}
 
@@ -93,7 +94,7 @@ async def send_leave(member):
 @bot.event
 async def on_ready():
     print(f"اشتغل ✅ {bot.user}")
-    await bot.change_presence(activity=discord.Game(name="VILLA SPARK | !help"))
+    await bot.change_presence(activity=discord.Game(name="VILLA SPARK | !VIBES"))
 
 @bot.event
 async def on_member_join(member):
@@ -119,9 +120,19 @@ async def on_message(msg):
         levels[uid] = (xp, lvl)
     await bot.process_commands(msg)
 
-@bot.command()
-async def ping(ctx):
-    await ctx.send("تحت امرك يافندم 🫡")
+@bot.command(name="vibes")
+async def vibes_cmd(ctx):
+    await ctx.send(f"VIBES شغال ✅ {round(bot.latency*1000)}ms 🔥")
+
+@bot.command(name="help")
+async def help_cmd(ctx):
+    embed = discord.Embed(title="🔥 VIBES - اوامر البوت", color=0xFFD700)
+    embed.add_field(name="!VIBES", value="تشوف البوت شغال ولا لا", inline=False)
+    embed.add_field(name="!ليفلي", value="تشوف لفلك وصورتك", inline=False)
+    embed.add_field(name="!توب", value="توب 10 لفلات", inline=False)
+    embed.add_field(name="!help", value="قايمة الاوامر دي", inline=False)
+    embed.set_footer(text="VILLA SPARK - فيلا سبارك")
+    await ctx.send(embed=embed)
 
 @bot.command()
 async def ليفلي(ctx):
